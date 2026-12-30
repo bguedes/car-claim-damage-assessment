@@ -1,0 +1,29 @@
+name: car-claim-damage-assessment
+
+services:
+
+  # Web page: http://localhost:8082
+  web:
+    build: ./web
+    ports:
+      - "127.0.0.1:8082:8082"
+    environment:
+      - PREDICTION_URL=http://server:9091/receive/claim/image
+    depends_on:
+      server:
+        condition: service_healthy
+
+  # The four Keras models, merged in one server
+  server:
+    build: ./server
+    ports:
+      - "127.0.0.1:9091:9091"
+    volumes:
+      - ./server/training-data:/app/training-data:ro
+      - ./server/trained:/app/trained
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:9091/health')"]
+      interval: 5s
+      timeout: 5s
+      start_period: 60s
+      retries: 12

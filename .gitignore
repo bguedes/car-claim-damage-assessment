@@ -1,0 +1,6 @@
+server/trained/
+__pycache__/
+.pytest_cache/
+web/target/
+.DS_Store
+.idea/

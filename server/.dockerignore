@@ -1,0 +1,4 @@
+training-data
+trained
+__pycache__
+.pytest_cache
