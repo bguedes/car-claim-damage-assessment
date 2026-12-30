@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 
 import app as server
-from model import CAR_CLASSES, assess, best_label
+from model import IMAGENET_CLASSES, assess, best_label
 
 
 class FakeModel:
@@ -34,21 +34,21 @@ class Questions(unittest.TestCase):
         self.assertEqual((result["carDetected"], result["isDamaged"], result["severity"]), (False, None, None))
 
     def test_says_what_it_sees_instead_of_a_car(self):
-        for imagenet_class, expected in ((207, "Dog"), (281, "Cat"), (571, "Gas pump")):
+        for imagenet_class, expected in ((207, "Dog"), (281, "Cat"), (571, "Gas pump"), (705, "Railway carriage")):
             result = assess(FakeModel(imagenet_class, 0.0), photo())
             self.assertEqual((result["carDetected"], result["seenAs"]), (False, expected))
 
     def test_a_faint_trace_of_car_is_not_enough(self):
         model = FakeModel(281, 0.0)
-        model.scores["car"][CAR_CLASSES["cab"]] = 0.05
+        model.scores["car"][IMAGENET_CLASSES.index("cab")] = 0.05
         self.assertFalse(assess(model, photo())["carDetected"])
 
     def test_undamaged_car_has_no_location(self):
-        result = assess(FakeModel(CAR_CLASSES["sports_car"], 0.9), photo())
+        result = assess(FakeModel(IMAGENET_CLASSES.index("sports car"), 0.9), photo())
         self.assertEqual((result["isDamaged"], result["localization"]), (False, None))
 
     def test_damaged_car(self):
-        result = assess(FakeModel(CAR_CLASSES["sports_car"], 0.1), photo())
+        result = assess(FakeModel(IMAGENET_CLASSES.index("sports car"), 0.1), photo())
         self.assertEqual((result["isDamaged"], result["localization"], result["severity"]), (True, "Rear", "Severe"))
         self.assertAlmostEqual(result["confidence"]["isDamaged"], 0.9)
 

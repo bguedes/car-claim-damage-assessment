@@ -29,9 +29,18 @@ LABELS = {
     "severity": ["Minor", "Moderate", "Severe"],
 }
 
-# The 1000 things ImageNet can name. It has no "car" class, but several kinds of cars and car parts
+# The 1000 things ImageNet can name
 IMAGENET_CLASSES = json.loads((HERE / "imagenet_classes.json").read_text())
-CAR_CLASSES = json.loads((HERE / "car_classes.json").read_text())
+
+# It has no "car" class, but several kinds of vehicles and car parts: these count as a car.
+# "railway carriage" is what ImageNet calls "passenger car": it must stay out of this list.
+CAR_NAMES = [
+    "minivan", "sports car", "pickup", "convertible", "grille", "jeep", "beach wagon", "car wheel",
+    "racer", "limousine", "cab", "minibus", "moving van", "tow truck", "trailer truck", "snowplow",
+    "recreational vehicle", "police van", "ambulance", "fire engine", "garbage truck", "car mirror",
+    "Model T",
+]
+CAR_CLASSES = [IMAGENET_CLASSES.index(name) for name in CAR_NAMES]
 
 # A photo shows a car when the car classes add up to at least this probability.
 # Low on purpose: a badly damaged car does not look much like a car any more.
@@ -104,7 +113,7 @@ def assess(model, data):
     """Asks the four questions in order, and stops as soon as the next one makes no sense."""
     out = {k: v[0] for k, v in model.predict(read_photo(data)[None], verbose=0).items()}
 
-    is_car = bool(out["car"][list(CAR_CLASSES.values())].sum() >= CAR_THRESHOLD)
+    is_car = bool(out["car"][CAR_CLASSES].sum() >= CAR_THRESHOLD)
     result = {"carDetected": is_car, "seenAs": None, "isDamaged": None, "localization": None, "severity": None, "confidence": {}}
     if not is_car:
         result["seenAs"], result["confidence"]["seenAs"] = seen_as(out["car"])
