@@ -1,7 +1,6 @@
 """Trains one head again: python train.py damage | location | severity
 
-This is how it was done before generative AI: one set of photos sorted by hand
-into folders, and one training, for every question.
+Each question has its own training, on its own photos, sorted by hand into folders.
 
 1. VGG16, already trained on ImageNet, turns each photo into 7 x 7 x 512 numbers.
 2. Only the small head learns to link these numbers to our labels.

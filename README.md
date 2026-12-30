@@ -1,6 +1,6 @@
 # Car Claim Damage Assessment
 
-How a car insurance claim photo was analysed **before generative AI**: neural networks trained on photos sorted by hand.
+Assess the damage of a car from one photo, for an insurance claim, with neural networks trained on photos sorted by hand.
 
 This is a new version of a demo created in 2020, which had also been adapted to the Cloudera platform.
 
