@@ -1,4 +1,4 @@
-"""Run with: docker compose run --rm server python -m unittest -v"""
+"""Run with: docker compose run --rm server python -m unittest discover -v tests"""
 import base64
 import io
 import unittest
@@ -67,7 +67,3 @@ class Api(unittest.TestCase):
     def test_bad_requests(self):
         for body in ({}, [], {"carImageBased64encoding": "%%%"}, {"carImageBased64encoding": "AQID"}):
             self.assertEqual(self.post(body).status_code, 400, body)
-
-
-if __name__ == "__main__":
-    unittest.main()

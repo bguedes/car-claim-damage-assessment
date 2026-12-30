@@ -121,7 +121,7 @@ Adding a question, or a new answer to a question, means sorting hundreds of phot
 ## Tests
 
 ```bash
-docker compose run --rm server python -m unittest -v
+docker compose run --rm server python -m unittest discover -v tests
 ```
 
 The tests of the web page run during its build.
